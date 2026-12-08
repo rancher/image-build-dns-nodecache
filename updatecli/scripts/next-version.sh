@@ -2,9 +2,10 @@
 set -eu
 
 new_commit=$1
+base_ref=$2
 upstream_url=https://github.com/kubernetes-sigs/node-local-dns.git
-current_commit=$(git show HEAD:COMMIT | tr -d '\n')
-current_version=$(git show HEAD:VERSION | tr -d '\n')
+current_commit=$(git show "$base_ref:COMMIT")
+current_version=$(git show "$base_ref:VERSION")
 current_base=${current_version%-r*}
 current_revision=${current_version##*-r}
 

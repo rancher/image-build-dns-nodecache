@@ -10,4 +10,5 @@ contains the downstream image and release version in `<upstream-tag>-rN` form.
 
 UpdateCLI resolves the nearest upstream semantic-version tag reachable from the
 new commit. A commit update under the same upstream tag increments `rN`; a new
-upstream tag resets the revision to `r1`.
+upstream tag resets the revision to `r1`. Both comparisons use the configured
+base branch, so rerunning an update does not increment the revision again.
