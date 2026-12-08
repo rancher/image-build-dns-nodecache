@@ -6,13 +6,9 @@ FROM --platform=$BUILDPLATFORM rancher/mirrored-tonistiigi-xx:1.6.1 AS xx
 
 FROM --platform=$BUILDPLATFORM ${GO_IMAGE} AS base
 COPY --from=xx / /
-RUN set -x && \
-    apk add file make git clang lld
 
 FROM base AS builder
 ARG TARGETPLATFORM
-RUN set -x && \
-    xx-apk add musl-dev gcc  lld 
 ARG COMMIT
 ARG VERSION
 ARG K3S_ROOT_VERSION=v0.15.4
@@ -36,12 +32,10 @@ RUN git fetch --depth=1 origin ${COMMIT} && \
 COPY go-mod-overrides ./go-mod-overrides
 RUN go-mod-replacer -local ./go-mod-overrides
 RUN xx-go --wrap &&\
-    GO_LDFLAGS="-linkmode=external -X ${PKG}/pkg/version.VERSION=${VERSION}" \
-    go-build-static.sh -gcflags=-trimpath=${GOPATH}/src -o . ./...
+    GO_LDFLAGS="-X ${PKG}/pkg/version.VERSION=${VERSION}" \
+    GOFIPS140=v1.26.0 go-build-static.sh -gcflags=-trimpath=${GOPATH}/src -o . ./...
 RUN go-assert-static.sh node-cache
-RUN if [ `xx-info arch` = "amd64" ]; then \
-        go-assert-boring.sh node-cache; \
-    fi
+RUN go-assert-fips.sh node-cache
 RUN install  node-cache /usr/local/bin
 
 #strip needs to run on TARGETPLATFORM, not BUILDPLATFORM
