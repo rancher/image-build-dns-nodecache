@@ -16,7 +16,7 @@ RUN export ARCH=$(xx-info arch) &&\
     case "${ARCH}" in \
         amd64)  XTABLES_SHA256="430d9716c4977e549356d02c24fa79fb7697e3cdecbafe78735de16ed595b81b" ;; \
         arm64)  XTABLES_SHA256="26ccf8b7c2678410965bcf85a10be297b757bf3aa75f022350b87ca6ed363695" ;; \
-        arm)    XTABLES_SHA256="e7a8fb7edecce854520ab8c50e71fd72d806d9b5853ebdd6065dc67d9bcaad9b" ;; \
+        arm)    XTABLES_SHA256="a1f3a94da3f16fbd98f2fe1e3693a1d57ab84acdd0376adcd4ea11248432bbde" ;; \
         *)      echo "No pinned SHA256 for k3s-root-xtables on arch: ${ARCH}" >&2; exit 1 ;; \
     esac &&\
     mkdir -p /opt/xtables/ &&\
