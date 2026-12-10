@@ -11,12 +11,12 @@ FROM base AS builder
 ARG TARGETPLATFORM
 ARG COMMIT
 ARG VERSION
-ARG K3S_ROOT_VERSION=v0.15.4
+ARG K3S_ROOT_VERSION=v0.15.5
 RUN export ARCH=$(xx-info arch) &&\
     case "${ARCH}" in \
-        amd64)  XTABLES_SHA256="430d9716c4977e549356d02c24fa79fb7697e3cdecbafe78735de16ed595b81b" ;; \
-        arm64)  XTABLES_SHA256="26ccf8b7c2678410965bcf85a10be297b757bf3aa75f022350b87ca6ed363695" ;; \
-        arm)    XTABLES_SHA256="e7a8fb7edecce854520ab8c50e71fd72d806d9b5853ebdd6065dc67d9bcaad9b" ;; \
+        amd64)  XTABLES_SHA256="25f72d44c62dcdb371ac2a20d55a8ace73a23f4d3db4416c75dbbb87cf979a41" ;; \
+        arm64)  XTABLES_SHA256="81ee07ab669ade92c13b69dd28f75676a1c2ff8a37a2fceed28bb8f1b39226c2" ;; \
+        arm)    XTABLES_SHA256="a1f3a94da3f16fbd98f2fe1e3693a1d57ab84acdd0376adcd4ea11248432bbde" ;; \
         *)      echo "No pinned SHA256 for k3s-root-xtables on arch: ${ARCH}" >&2; exit 1 ;; \
     esac &&\
     mkdir -p /opt/xtables/ &&\
